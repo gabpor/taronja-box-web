@@ -1,10 +1,10 @@
 # Taronja Box - sitio web multisede
 
-Sitio web de [Taronja Box](https://taronjabox.com), un box de CrossTraining con tres sedes (Valencia, Moncada y Massanassa), construido como sitio estático con Astro y Tailwind para un alojamiento básico, con una página, unos datos estructurados y unas preguntas frecuentes propias para cada sede. Está en producción en taronjabox.com y este repositorio es la copia publicable del código.
+Sitio web de [Taronja Box](https://taronjabox.com), un box de CrossTraining con tres sedes (Valencia, Moncada y Massanassa), construido como sitio estático con Astro y Tailwind para un alojamiento básico, con una página y unos datos estructurados propios para cada sede, y una lista de preguntas frecuentes común a todo el sitio. Está en producción en taronjabox.com y este repositorio es la copia publicable del código.
 
 ## Qué problema resuelve
 
-Tres sedes de un mismo negocio compiten por las mismas búsquedas locales, y si todas compartieran una sola página, cada sede dependería de una única URL y de una única dirección en los datos del negocio. Por eso cada sede tiene la suya (`/valencia`, `/moncada`, `/massanassa`), con su dirección, su teléfono, sus coordenadas, su calendario de reservas y sus preguntas frecuentes, y entre ellas no hay redirecciones automáticas por ubicación: quien entra por la portada elige la sede.
+Tres sedes de un mismo negocio compiten por las mismas búsquedas locales, y si todas compartieran una sola página, cada sede dependería de una única URL y de una única dirección en los datos del negocio. Por eso cada sede tiene la suya (`/valencia`, `/moncada`, `/massanassa`), con su dirección, su teléfono, sus coordenadas y su calendario de reservas, y entre ellas no hay redirecciones automáticas por ubicación: quien entra por la portada elige la sede.
 
 ## Cómo encaja
 
@@ -31,7 +31,7 @@ flowchart TD
 | **Sitio estático con Astro y Tailwind** | El alojamiento (Hostinger, servidor LiteSpeed) sirve HTML y no ejecuta código de servidor. | Nada se calcula por visita; lo que dependiera del visitante tendría que resolverse en su navegador. |
 | **Una URL por sede, sin redirección por ubicación** | Cada sede necesita una dirección propia y estable. | La elección de sede la hace la persona desde la portada, no el sitio por ella. |
 | **Datos estructurados generados, no escritos a mano** | `buildLocationSchema()` produce para cada sede un `ExerciseGym` y `LocalBusiness` con dirección y coordenadas, más un `FAQPage`, enlazados por `@id` a la `Organization` global. Un solo módulo evita que tres sedes acaben con tres formatos. | Teléfono y dirección viven en la página de cada sede, así que cambiar un dato es tocar esa página. |
-| **Preguntas frecuentes de fuente única** (`src/lib/faqs.ts`) | El texto que se ve y el `FAQPage` que lee el buscador salen de la misma lista. | No pueden desincronizarse. |
+| **Preguntas frecuentes de fuente única** (`src/lib/faqs.ts`) | El texto que se ve y el `FAQPage` que lee el buscador salen de la misma lista. | No pueden desincronizarse. Las mismas 5 preguntas aparecen en la portada y en las tres sedes: no hay preguntas específicas por sede. |
 | **Sin backend** | Las reservas las gestiona el calendario de WodBuster de cada sede, la prueba gratuita un formulario de Google y el contacto WhatsApp. | No hay datos propios que custodiar; las únicas cookies son las de esos terceros, y así lo declara la política de cookies. |
 | **Tipografías autoalojadas** (Bebas Neue y Open Sans, licencia SIL OFL) | Evita peticiones a Google Fonts desde el navegador del visitante. | Las licencias viajan con los archivos en `public/fonts/`. |
 | **Sugerencia de sede por IP, implementada y desactivada** | `LocationBanner` y `resolveLocation()` (por ciudad, por distancia haversine y con límite provincial) funcionan, pero la consulta a un servicio de geo-IP enviaba la IP del visitante a un tercero sin consentimiento ni mención en la política de privacidad. | Queda apagada con `GEO_IP_ENABLED = false` y ninguna página la monta; solo se reactivaría con aviso y consentimiento previos. |
